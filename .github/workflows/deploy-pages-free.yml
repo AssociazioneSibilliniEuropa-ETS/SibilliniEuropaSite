@@ -5,8 +5,8 @@ on:
     branches:
       - main
     paths:
-      - "SIBILLINI-EUROPA/frontend/**"
-      - "SIBILLINI-EUROPA/.github/workflows/deploy-pages-free.yml"
+      - "frontend/**"
+      - ".github/workflows/deploy-pages-free.yml"
   workflow_dispatch:
 
 permissions:
@@ -30,14 +30,14 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: SIBILLINI-EUROPA/package-lock.json
+          cache-dependency-path: package-lock.json
 
       - name: Install dependencies
-        working-directory: SIBILLINI-EUROPA
+        working-directory: .
         run: npm ci
 
       - name: Generate static frontend
-        working-directory: SIBILLINI-EUROPA/frontend
+        working-directory: frontend
         env:
           NUXT_APP_BASE_URL: /${{ github.event.repository.name }}/
         run: npm run generate
@@ -45,7 +45,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: SIBILLINI-EUROPA/frontend/.output/public
+          path: frontend/.output/public
 
   deploy:
     environment:
