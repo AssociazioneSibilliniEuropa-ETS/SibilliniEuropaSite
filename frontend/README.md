@@ -1,75 +1,35 @@
-# Nuxt Minimal Starter
+# Frontend SPA (Nuxt)
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Public website frontend configured as a Single Page Application (SSR disabled) and deployable as static files.
 
 ## Setup
 
-Make sure to install dependencies:
+Install dependencies from repo root:
 
 ```bash
-# npm
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
 ```
 
-## Development Server
+## Development
 
-Start the development server on `http://localhost:3000`:
+Start dev server on `http://localhost:3000`:
 
 ```bash
-# npm
 npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
+## Build (Static SPA)
 
-Build the application for production:
+Generate static output:
 
 ```bash
-# npm
 npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
 ```
 
-Locally preview production build:
+Preview locally:
 
 ```bash
-# npm
 npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Static files are generated in `.output/public` and deployed by the Pages workflow in [../.github/workflows/deploy-pages-free.yml](../.github/workflows/deploy-pages-free.yml).

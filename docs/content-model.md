@@ -1,5 +1,7 @@
 # Content Model (Draft)
 
+Current phase uses static JSON files in the frontend repository.
+
 ## Section
 
 - `id`
@@ -8,6 +10,15 @@
 - `body`
 - `status` (`draft|published`)
 - `updatedAt`
+
+## Site landing
+
+- `hero.kicker`
+- `hero.title`
+- `hero.subtitle`
+- `highlights[]` with `title` and `description`
+- `contacts.email`
+- `contacts.city`
 
 ## Article
 

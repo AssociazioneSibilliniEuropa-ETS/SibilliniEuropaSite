@@ -1,72 +1,31 @@
-# SIBILLINI-EUROPA (MEVN Migration)
+# SIBILLINI-EUROPA Frontend (SPA)
 
-Initial implementation scaffold for the WordPress to MEVN migration.
+Repository currently focused on the public website frontend only.
 
-Current priority: zero recurring cost hosting for the public website.
+## Project layout
 
-## Monorepo layout
-
-- `frontend/`: Nuxt 3 public website (Vue)
-- `backend/api-gateway/`: single REST entrypoint for frontend/admin
-- `backend/auth-service/`: admin authentication and role checks
-- `backend/content-service/`: pages/sections/articles CRUD
-- `backend/media-service/`: media metadata and upload orchestration
-- `backend/schedule-service/`: program and event management
-- `infra/`: local/container infrastructure definitions
-- `docs/`: architecture, API contracts, and migration notes
+- `frontend/`: Nuxt public website configured as SPA
+- `docs/`: migration and hosting notes
 
 ## Quick start
 
-1. Install dependencies from monorepo root:
+1. Install dependencies:
    - `npm install`
-2. Start backend only:
-   - `npm run dev:backend`
-3. Start full stack (frontend + backend):
+2. Start the SPA in development:
    - `npm run dev`
 
-## Zero-cost production path (recommended)
+## Build and preview
 
-Use static generation + GitHub Pages:
+1. Generate static SPA files:
+   - `npm run build`
+2. Preview locally:
+   - `npm run preview`
 
-1. Build static site: `npm --workspace frontend run generate`
-2. Deploy via workflow: `.github/workflows/deploy-pages-free.yml`
-3. Configure `www.sibillinieuropa.eu` as custom domain in GitHub Pages
+## Deployment (GitHub Pages)
+
+- Workflow: `.github/workflows/deploy-pages-free.yml`
+- Trigger: push to `main` affecting `frontend/**` or workflow file
+- Base URL is automatically set to `/<repo-name>/`
+- SPA fallback is generated via `404.html` for client-side routing
 
 Detailed guide: `docs/zero-cost-hosting.md`.
-
-## Docker local run
-
-From `infra/`:
-
-- `docker compose up --build`
-
-## Cloud Run deployment (optional later phase)
-
-Deployment is automated by GitHub Actions:
-
-- workflow file: `.github/workflows/deploy-cloud-run.yml`
-
-Required GitHub repository secrets:
-
-- `GCP_PROJECT_ID`
-- `GCP_REGION`
-- `GCP_WORKLOAD_IDENTITY_PROVIDER`
-- `GCP_SERVICE_ACCOUNT`
-
-How it works:
-
-1. Build Docker images for frontend and all backend services.
-2. Push images to Artifact Registry (`sibillini-platform`).
-3. Deploy backend services (`auth-service`, `content-service`, `media-service`, `schedule-service`).
-4. Resolve backend URLs and deploy `api-gateway` with service env vars.
-5. Deploy frontend with `NUXT_PUBLIC_API_BASE` set to gateway URL.
-
-See detailed notes in `infra/cloudrun/README.md`.
-
-## First endpoints
-
-- Gateway health: `GET http://localhost:8080/health`
-- Auth health: `GET http://localhost:4101/health`
-- Content health: `GET http://localhost:4102/health`
-- Media health: `GET http://localhost:4103/health`
-- Schedule health: `GET http://localhost:4104/health`

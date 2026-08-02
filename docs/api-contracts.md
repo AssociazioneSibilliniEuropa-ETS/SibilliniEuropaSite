@@ -1,34 +1,32 @@
-# API Contracts (Draft)
+# Frontend Contracts (SPA)
 
-## Gateway
+This project currently has no runtime backend API. The "contracts" are the static content shape and route behavior.
 
-- `GET /health`
-- `ANY /api/auth/*` -> `auth-service`
-- `ANY /api/content/*` -> `content-service`
-- `ANY /api/media/*` -> `media-service`
-- `ANY /api/schedule/*` -> `schedule-service`
+## Content contract
 
-## Auth service
+Source file: `frontend/app/content/site.json`
 
-- `GET /health`
-- `POST /auth/session`
+Top-level object fields:
 
-## Content service
+- `hero`
+  - `kicker`: string
+  - `title`: string
+  - `subtitle`: string
+- `highlights`: array of objects
+  - `title`: string
+  - `description`: string
+- `contacts`
+  - `email`: string
+  - `city`: string
 
-- `GET /health`
-- `GET /content/sections`
-- `POST /content/sections`
-- `GET /content/articles`
-- `POST /content/articles`
+## Routing contract
 
-## Media service
+- Application is served from base path `/<repo-name>/` on GitHub Pages.
+- Unknown paths must resolve to SPA entrypoint through `404.html` fallback.
+- Internal navigation must use client-side router links.
 
-- `GET /health`
-- `GET /media/assets`
-- `POST /media/assets`
+## Deployment contract
 
-## Schedule service
-
-- `GET /health`
-- `GET /schedule/events`
-- `POST /schedule/events`
+- Build command: `npm run build`
+- Static output: `frontend/.output/public`
+- Publish target: GitHub Pages artifact upload in workflow.
