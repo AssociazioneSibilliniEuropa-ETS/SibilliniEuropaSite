@@ -1,16 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Spectral:wght@500;700&display=swap');
-
-:root {
-  --bg: #f5f0e8;
-  --bg-soft: #fdf8f2;
-  --panel: #fffdfa;
-  --ink: #1d1f22;
-  --ink-soft: #4b4f57;
-  --line: #d7c8b4;
-  --accent: #a0462d;
-  --accent-2: #1f4f59;
-  --radius: 14px;
-}
+@import './brand-palette.css';
 
 * {
   box-sizing: border-box;
